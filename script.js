@@ -25,8 +25,8 @@ const questions = [
     },
     {
         question: "Kto był założycielem Biłgoraja w XVI wieku?",
-        image: "img/jan_zamoyski.jpg",
-        answers: ["Stefan Batory", "Jan Zamoyski", "Stanisław August Poniatowski", "Jan III Sobieski"],
+        image: "img/herb.jpg",
+        answers: ["Stefan Batory", "Adam Gorajski", "Stanisław August Poniatowski", "Jan III Sobieski"],
         correctIndex: 1
     },
     {
@@ -46,10 +46,41 @@ const questions = [
         image: "img/issac.jpg",
         answers: ["Czesława Miłosza", "Izaaka Baszewisa Singera", "Henryka Sienkiewicza", "Władysława Reymonta"],
         correctIndex: 1
+    },
+    {
+        question: "Czym zajmowano się w Zagrodzie Sitarskiej?",
+        image: "img/zagroda.jpg",
+        answers: ["Miejscem spotkań lokalnej społeczności", "Była kiedyś Restauracją", "Muzeum", "Produkcją sit i przetaków z naturalnego końskiego włosia, łyka oraz drewna"],
+        correctIndex: 3
+    },
+    {
+        question: "Co kiedyś było zamiast Parku Solidarności w Biłgoraju?",
+        image: "img/park.jpg",
+        answers: ["Miejska elektrownia", "Stadion", "Miejski targ", "Stary cmentarz"],
+        correctIndex: 0
+    },
+    {
+        question: "Który kościół jest najstarszy w Biłgoraju?",
+        image: "img/kosciol.jpg",
+        answers: ["Kościół pw. Marii Bożej Boskiej", "Kościół św. Marii Magdaleny", "Kościół pw. Marii Bożej Nieustającej Pomocy", "Kościół pw. św. Jana Chrzciciela"],
+        correctIndex: 1
+    },
+    {
+        question: "Jak nazywają się dwie rzeki przepływające przez Biłgoraj?",
+        image: "img/rzeka.jpg",
+        answers: ["Czarna Łada, Biała Łada", "Wieprz, Krzna", "Bóbr, Brzna", "Rydzyna, San"],
+        correctIndex: 0
+    },
+    {
+        question: "W których latach żyła Wanda Wasilewska?",
+        image: "img/wanda.jpg",
+        answers: ["1924-1945", "1925–1970", "1923–1944", "1926–1984"],
+        correctIndex: 2
     }
 ];
 
 const startButton = document.getElementById("startButton");
+const Images = document.getElementById("Images");
 const quizContainer = document.getElementById("quizContainer");
 const questionEl = document.getElementById("question");
 const questionImageEl = document.getElementById("questionImage");
@@ -118,7 +149,9 @@ function handleAnswer(selectedIndex, clickedBtn) {
         clickedBtn.classList.add("correct");
     } else {
         clickedBtn.classList.add("wrong");
-        buttons[current.correctIndex].classList.add("correct");
+        if (buttons[current.correctIndex]) {
+            buttons[current.correctIndex].classList.add("correct");
+        }
     }
 
     nextButton.textContent =
@@ -139,7 +172,7 @@ function showResult() {
     nextButton.style.display = "none";
     startButton.textContent = "Zagraj jeszcze raz";
     startButton.style.display = "inline-block";
-    quizContainer.style.display = "block";
+    if (quizContainer) quizContainer.style.display = "block";
 
     const existingResult = document.getElementById("resultSummary");
     if (existingResult) existingResult.remove();
@@ -181,12 +214,13 @@ startButton.addEventListener("click", () => {
     currentQuestionIndex = 0;
     score = 0;
     userAnswers = [];
+    if (Images) Images.style.display = "none";
 
     const existingResult = document.getElementById("resultSummary");
     if (existingResult) existingResult.remove();
 
     startButton.style.display = "none";
-    quizContainer.style.display = "block";
+    if (quizContainer) quizContainer.style.display = "block";
     showQuestion();
 });
 
