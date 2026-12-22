@@ -65,3 +65,30 @@ body {
     background-color: #fdedec;
     border-left-color: #e74c3c !important;
 }
+
+.images {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.images images {
+    float: left;
+    clear: both;
+    max-width: auto;
+    height: auto;
+}
+
+.images images2 {
+    float: right;
+    clear: both;
+    max-width: auto;
+    height: auto;
+}
+
+.images images {
+    clear: both;
+    max-width: auto;
+    height: auto;
+}
